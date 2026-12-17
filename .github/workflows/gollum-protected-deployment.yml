@@ -1,0 +1,17 @@
+name: Protected Gollum deployment proof
+
+on:
+  gollum:
+
+permissions:
+  contents: read
+
+jobs:
+  protected-deployment:
+    runs-on: ubuntu-latest
+    environment: production-gollum-proof
+    steps:
+      - name: Harmless proof marker
+        run: |
+          echo "GOLLUM_REQUESTER_SPOOF_POC_20261217"
+          echo "This job performs no deployment and reads no secrets."
